@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/notif_exp_outer"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/notif_outer_light_stone"
+    android:layoutDirection="rtl"
+    android:orientation="vertical"
+    android:paddingStart="10dp"
+    android:paddingEnd="10dp"
+    android:paddingTop="8dp"
+    android:paddingBottom="8dp">
+
+    <!-- Row 1: Date + Work Shift Banner -->
+    <LinearLayout
+        android:id="@+id/notif_exp_top_banner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/notif_banner_theme_1"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="8dp"
+        android:paddingEnd="10dp"
+        android:paddingTop="7dp"
+        android:paddingBottom="7dp">
+
+        <TextView
+            android:id="@+id/notif_exp_day_badge"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/notif_badge_theme_1"
+            android:gravity="center"
+            android:maxLines="1"
+            android:text="۸"
+            android:textColor="#FF0A74B0"
+            android:textSize="19sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="9dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/notif_exp_jalali"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="سه‌شنبه ۸ دی ۱۴۰۵"
+                    android:textColor="#FFFFFFFF"
+                    android:textSize="13.5sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/notif_exp_shift_pill"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/notif_shift_pill_dark"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"
+                    android:paddingTop="2dp"
+                    android:paddingBottom="2dp"
+                    android:text="شیفت صبح (۰۷:۰۰-۱۵:۰۰)"
+                    android:textColor="#FFFFFFFF"
+                    android:textSize="10.5sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/notif_exp_subdates"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="۲۹ دسامبر ۲۰۲۶ ، ۱۹ رجب ۱۴۴۸"
+                android:textColor="#FFE3F2FD"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/notif_exp_shift_detail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="شیفت کاری امروز: شیفت صبح • ۰۷:۰۰ تا ۱۵:۰۰"
+                android:textColor="#FFF2C14E"
+                android:textSize="10.5sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/notif_exp_emblem"
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:layout_marginStart="6dp"
+            android:contentDescription="@string/app_name"
+            android:src="@drawable/ic_notif_sajdeh_emblem" />
+    </LinearLayout>
+
+    <!-- Row 2: 6-Prayer Times Bar (صبح | طلوع | ظهر | غروب | مغرب | نیمه‌شب) -->
+    <LinearLayout
+        android:id="@+id/notif_exp_prayer_banner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/notif_banner_theme_1"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp"
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp">
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+            <TextView android:id="@+id/notif_lbl_fajr" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:text="صبح" android:textColor="#FFE3F2FD" android:textSize="10sp" />
+            <TextView android:id="@+id/notif_val_fajr" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:text="۰۵:۴۸" android:textColor="#FFFFFFFF" android:textSize="11.5sp" android:textStyle="bold" />
+        </LinearLayout>
+
+        <ImageView android:id="@+id/notif_div_1" android:layout_width="0.8dp" android:layout_height="24dp" android:background="#44FFFFFF" android:contentDescription="@null" />
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+            <TextView android:id="@+id/notif_lbl_sunrise" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:text="طلوع" android:textColor="#FFE3F2FD" android:textSize="10sp" />
+            <TextView android:id="@+id/notif_val_sunrise" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:text="۰۷:۱۳" android:textColor="#FFFFFFFF" android:textSize="11.5sp" android:textStyle="bold" />
+        </LinearLayout>
+
+        <ImageView android:id="@+id/notif_div_2" android:layout_width="0.8dp" android:layout_height="24dp" android:background="#44FFFFFF" android:contentDescription="@null" />
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+            <TextView android:id="@+id/notif_lbl_dhuhr" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:text="ظهر" android:textColor="#FFE3F2FD" android:textSize="10sp" />
+            <TextView android:id="@+id/notif_val_dhuhr" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:text="۱۲:۱۷" android:textColor="#FFF2C14E" android:textSize="11.5sp" android:textStyle="bold" />
+        </LinearLayout>
+
+        <ImageView android:id="@+id/notif_div_3" android:layout_width="0.8dp" android:layout_height="24dp" android:background="#44FFFFFF" android:contentDescription="@null" />
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+            <TextView android:id="@+id/notif_lbl_sunset" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:text="غروب" android:textColor="#FFE3F2FD" android:textSize="10sp" />
+            <TextView android:id="@+id/notif_val_sunset" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:text="۱۷:۲۱" android:textColor="#FFFFFFFF" android:textSize="11.5sp" android:textStyle="bold" />
+        </LinearLayout>
+
+        <ImageView android:id="@+id/notif_div_4" android:layout_width="0.8dp" android:layout_height="24dp" android:background="#44FFFFFF" android:contentDescription="@null" />
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+            <TextView android:id="@+id/notif_lbl_maghrib" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:text="مغرب" android:textColor="#FFE3F2FD" android:textSize="10sp" />
+            <TextView android:id="@+id/notif_val_maghrib" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:text="۱۷:۴۰" android:textColor="#FFF2C14E" android:textSize="11.5sp" android:textStyle="bold" />
+        </LinearLayout>
+
+        <ImageView android:id="@+id/notif_div_5" android:layout_width="0.8dp" android:layout_height="24dp" android:background="#44FFFFFF" android:contentDescription="@null" />
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+            <TextView android:id="@+id/notif_lbl_midnight" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:text="نیمه‌شب" android:textColor="#FFE3F2FD" android:textSize="10sp" />
+            <TextView android:id="@+id/notif_val_midnight" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:text="۲۳:۳۵" android:textColor="#FFFFFFFF" android:textSize="11.5sp" android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Row 3: Next Prayer Countdown / Occasion / Refresh -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp">
+
+        <TextView
+            android:id="@+id/notif_exp_footer"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="سجده سحر • افق تهران"
+            android:textColor="#FF42525E"
+            android:textSize="10.5sp" />
+
+        <TextView
+            android:id="@+id/notif_exp_refresh_btn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingStart="8dp"
+            android:paddingEnd="4dp"
+            android:paddingTop="2dp"
+            android:paddingBottom="2dp"
+            android:text="به‌روزرسانی ↻"
+            android:textColor="#FF0A74B0"
+            android:textSize="10.5sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+</LinearLayout>

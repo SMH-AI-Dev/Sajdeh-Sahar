@@ -1,0 +1,6 @@
+{
+  "name": "سجده سحر",
+  "description": "سجده سحر Sajdeh Sahar — The Dawn of Devotion | تقویم شمسی، قمری و میلادی با اوقات شرعی دقیق، مدیریت شیفت کاری، نمایش در نوار اعلان و صفحه قفل، قبله‌نما و ذکرشمار",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

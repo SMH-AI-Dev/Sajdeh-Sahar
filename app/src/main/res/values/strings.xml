@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">سجده سحر</string>
+    <string name="app_brand_full">سجده سحر Sajdeh Sahar</string>
+    <string name="app_tagline_en">The Dawn of Devotion</string>
+    <string name="app_subtitle">تقویم، اوقات شرعی و شیفت کاری</string>
+    <string name="nav_today">امروز</string>
+    <string name="nav_calendar">تقویم</string>
+    <string name="nav_shifts">شیفت‌ها</string>
+    <string name="nav_tools">ابزارها</string>
+    <string name="nav_about">درباره</string>
+    <string name="notification_channel_persistent_name">نوار اعلان و صفحه قفل</string>
+    <string name="notification_channel_persistent_desc">نمایش دائمی تاریخ شمسی، قمری، شیفت کاری و اوقات شرعی در نوار اعلان و صفحه قفل</string>
+    <string name="notification_channel_azan_name">هشدار اوقات شرعی و اذان</string>
+    <string name="notification_channel_azan_desc">اعلان هنگام فرارسیدن اوقات شرعی</string>
+    <string name="action_open_app">باز کردن سجده سحر</string>
+    <string name="action_refresh">به‌روزرسانی</string>
+</resources>

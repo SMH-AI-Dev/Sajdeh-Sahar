@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+    <uses-feature
+        android:name="android.hardware.sensor.compass"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.sensor.accelerometer"
+        android:required="false" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.MyApplication">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.MyApplication">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".service.AlarmRingingActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTop"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true"
+            android:theme="@style/Theme.MyApplication" />
+
+        <service
+            android:name=".service.PersistentStatusService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Displays user-enabled ongoing Persian/Hijri date, daily work shift, and next prayer time in the notification bar and lock screen." />
+        </service>
+
+        <receiver
+            android:name=".service.SabaSystemReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.DATE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="com.aistudio.sabavaqt.ACTION_AZAN_ALARM" />
+                <action android:name="com.aistudio.sabavaqt.ACTION_PRE_AZAN_ALARM" />
+                <action android:name="com.aistudio.sabavaqt.ACTION_SHIFT_ALARM" />
+                <action android:name="com.aistudio.sabavaqt.ACTION_PERSONAL_ALARM" />
+                <action android:name="com.aistudio.sabavaqt.ACTION_PERSONAL_ALARM_SNOOZE" />
+                <action android:name="com.aistudio.sabavaqt.ACTION_PERSONAL_ALARM_DISMISS" />
+                <action android:name="com.aistudio.sabavaqt.ACTION_EVENT_ALARM" />
+                <action android:name="com.aistudio.sabavaqt.ACTION_REFRESH_STATUS" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".widget.SajdehCompactWidgetProvider"
+            android:exported="true"
+            android:label="سجده سحر (فشرده)">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_sajdeh_compact_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.SajdehFullWidgetProvider"
+            android:exported="true"
+            android:label="سجده سحر (کامل + اوقات شرعی)">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_sajdeh_full_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.SajdehClockWidgetProvider"
+            android:exported="true"
+            android:label="سجده سحر (ساعت زنده)">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_sajdeh_clock_info" />
+        </receiver>
+
+    </application>
+
+</manifest>
